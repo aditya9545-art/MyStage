@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Channel - MyStage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="channel.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <span class="logo-text">MyStage</span>
+            </a>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search videos, channels, and more..." class="search-input" id="searchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn" id="createBtn" onclick="window.location.href='upload.html'">
+                <i class="fas fa-video"></i>
+                <span class="btn-text">Create</span>
+            </button>
+            <button class="header-btn" id="notificationsBtn" onclick="window.location.href='notifications.html'">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <div class="user-menu" id="userMenu">
+                <div class="user-avatar">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face" alt="User">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="channel-main">
+        <div class="channel-container">
+            <!-- Channel Header -->
+            <section class="channel-header">
+                <div class="channel-banner">
+                    <img src="https://images.unsplash.com/photo-1635776062127-d379bfcba9f8?w=1200&h=300&fit=crop" alt="Channel Banner">
+                    <div class="banner-overlay">
+                        <button class="edit-banner-btn">
+                            <i class="fas fa-camera"></i>
+                            Edit Banner
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="channel-info">
+                    <div class="channel-avatar-container">
+                        <div class="channel-avatar">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Channel Avatar">
+                            <button class="edit-avatar-btn">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="channel-details">
+                        <div class="channel-title">
+                            <h1>Web Dev Pro</h1>
+                            <i class="fas fa-check-circle verified-badge"></i>
+                        </div>
+                        <p class="channel-handle">@webdevpro</p>
+                        <p class="channel-stats">
+                            <span>1.2M subscribers</span>
+                            <span>•</span>
+                            <span>125 videos</span>
+                        </p>
+                        <p class="channel-description">
+                            Welcome to Web Dev Pro! We create tutorials about web development, JavaScript frameworks, and modern web technologies. 
+                            Subscribe for weekly content and join our community of developers!
+                        </p>
+                        <div class="channel-links">
+                            <a href="#" class="channel-link">
+                                <i class="fas fa-globe"></i>
+                                webdevpro.com
+                            </a>
+                            <a href="#" class="channel-link">
+                                <i class="fab fa-twitter"></i>
+                                @webdevpro
+                            </a>
+                            <a href="#" class="channel-link">
+                                <i class="fab fa-github"></i>
+                                github.com/webdevpro
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="channel-actions">
+                        <button class="subscribe-btn subscribed">
+                            <i class="fas fa-bell"></i>
+                            Subscribed
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Channel Tabs -->
+            <nav class="channel-tabs">
+                <button class="tab-btn active" data-tab="videos">
+                    <i class="fas fa-play-circle"></i>
+                    Videos
+                </button>
+                <button class="tab-btn" data-tab="playlists">
+                    <i class="fas fa-list"></i>
+                    Playlists
+                </button>
+                <button class="tab-btn" data-tab="community">
+                    <i class="fas fa-users"></i>
+                    Community
+                </button>
+                <button class="tab-btn" data-tab="about">
+                    <i class="fas fa-info-circle"></i>
+                    About
+                </button>
+            </nav>
+
+            <!-- Videos Tab Content -->
+            <section class="tab-content active" id="videosTab">
+                <div class="content-header">
+                    <h2>Uploads</h2>
+                    <div class="sort-options">
+                        <select class="sort-select">
+                            <option>Latest</option>
+                            <option>Popular</option>
+                            <option>Oldest</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="videos-grid" id="channelVideos">
+                    <!-- Channel videos will be loaded here -->
+                </div>
+                
+                <div class="load-more-section">
+                    <button class="load-more-btn" id="loadMoreVideos">
+                        <i class="fas fa-redo"></i>
+                        Load More Videos
+                    </button>
+                </div>
+            </section>
+
+            <!-- Playlists Tab Content -->
+            <section class="tab-content" id="playlistsTab">
+                <div class="content-header">
+                    <h2>Playlists</h2>
+                    <button class="create-playlist-btn">
+                        <i class="fas fa-plus"></i>
+                        Create Playlist
+                    </button>
+                </div>
+                
+                <div class="playlists-grid">
+                    <div class="playlist-card">
+                        <div class="playlist-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=169&fit=crop" alt="Playlist">
+                            <div class="playlist-video-count">
+                                <i class="fas fa-list"></i>
+                                12 videos
+                            </div>
+                            <div class="play-playlist">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="playlist-info">
+                            <h3>JavaScript Masterclass</h3>
+                            <p>Complete JavaScript tutorial series from beginner to advanced</p>
+                            <div class="playlist-meta">
+                                <span>Updated 2 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="playlist-card">
+                        <div class="playlist-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=300&h=169&fit=crop" alt="Playlist">
+                            <div class="playlist-video-count">
+                                <i class="fas fa-list"></i>
+                                8 videos
+                            </div>
+                            <div class="play-playlist">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="playlist-info">
+                            <h3>React Tutorials</h3>
+                            <p>Learn React with practical projects and examples</p>
+                            <div class="playlist-meta">
+                                <span>Updated 1 week ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Community Tab Content -->
+            <section class="tab-content" id="communityTab">
+                <div class="community-posts">
+                    <div class="create-post">
+                        <div class="user-avatar small">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="User">
+                        </div>
+                        <div class="post-input">
+                            <input type="text" placeholder="Share something with your community...">
+                            <div class="post-actions">
+                                <button class="post-action-btn">
+                                    <i class="fas fa-image"></i>
+                                </button>
+                                <button class="post-action-btn">
+                                    <i class="fas fa-video"></i>
+                                </button>
+                                <button class="post-btn">Post</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="community-message">
+                        <i class="fas fa-users"></i>
+                        <h3>Connect with your audience</h3>
+                        <p>Share updates, behind-the-scenes content, and interact with your subscribers through community posts.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Tab Content -->
+            <section class="tab-content" id="aboutTab">
+                <div class="about-grid">
+                    <div class="about-section">
+                        <h3>Description</h3>
+                        <p>Welcome to Web Dev Pro! We're passionate about web development and love sharing our knowledge with the community. 
+                        Our channel focuses on practical tutorials, coding challenges, and the latest web technologies.</p>
+                        
+                        <p>We believe that anyone can learn to code, and we're here to make that journey easier and more enjoyable. 
+                        Join us as we explore JavaScript, React, Node.js, and much more!</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3>Stats</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <strong>1,245,893</strong>
+                                <span>Total views</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>125</strong>
+                                <span>Videos</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>Jan 15, 2022</strong>
+                                <span>Joined</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3>Links</h3>
+                        <div class="links-list">
+                            <a href="#" class="external-link">
+                                <i class="fas fa-globe"></i>
+                                Official Website
+                            </a>
+                            <a href="#" class="external-link">
+                                <i class="fab fa-twitter"></i>
+                                Twitter
+                            </a>
+                            <a href="#" class="external-link">
+                                <i class="fab fa-github"></i>
+                                GitHub
+                            </a>
+                            <a href="#" class="external-link">
+                                <i class="fab fa-discord"></i>
+                                Discord Community
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <a href="home.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="search.html" class="nav-item">
+            <i class="fas fa-compass"></i>
+            <span>Explore</span>
+        </a>
+        <a href="upload.html" class="nav-item">
+            <i class="fas fa-plus-circle"></i>
+            <span>Create</span>
+        </a>
+        <a href="home.html?filter=subscriptions" class="nav-item">
+            <i class="fas fa-play-circle"></i>
+            <span>Subscriptions</span>
+        </a>
+        <a href="channel.html" class="nav-item active">
+            <i class="fas fa-user"></i>
+            <span>You</span>
+        </a>
+    </nav>
+
+    <script src="index.js"></script>
+    <script src="channel.js"></script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search - MyStage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="search.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <span class="logo-text">MyStage</span>
+            </a>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search videos, channels, and more..." class="search-input" id="searchInput" value="JavaScript tutorial">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <button class="voice-search-btn" id="voiceSearch">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn" id="createBtn" onclick="window.location.href='upload.html'">
+                <i class="fas fa-video"></i>
+                <span class="btn-text">Create</span>
+            </button>
+            <button class="header-btn" id="notificationsBtn" onclick="window.location.href='notifications.html'">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <div class="user-menu" id="userMenu">
+                <div class="user-avatar">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face" alt="User">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Enhanced Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-section">
+                <a href="home.html" class="sidebar-item">
+                    <i class="fas fa-home"></i>
+                    <span class="item-text">Home</span>
+                </a>
+                <a href="search.html?filter=trending" class="sidebar-item">
+                    <i class="fas fa-fire"></i>
+                    <span class="item-text">Trending</span>
+                </a>
+                <a href="search.html" class="sidebar-item active">
+                    <i class="fas fa-compass"></i>
+                    <span class="item-text">Explore</span>
+                </a>
+                <a href="home.html?filter=subscriptions" class="sidebar-item">
+                    <i class="fas fa-play-circle"></i>
+                    <span class="item-text">Subscriptions</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <span>LIBRARY</span>
+                </div>
+                <a href="home.html?filter=history" class="sidebar-item">
+                    <i class="fas fa-history"></i>
+                    <span class="item-text">History</span>
+                </a>
+                <a href="home.html?filter=watch-later" class="sidebar-item">
+                    <i class="fas fa-clock"></i>
+                    <span class="item-text">Watch Later</span>
+                </a>
+                <a href="home.html?filter=liked" class="sidebar-item">
+                    <i class="fas fa-thumbs-up"></i>
+                    <span class="item-text">Liked Videos</span>
+                </a>
+                <a href="home.html?filter=downloads" class="sidebar-item">
+                    <i class="fas fa-download"></i>
+                    <span class="item-text">Downloads</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <span>SUBSCRIPTIONS</span>
+                </div>
+                <a href="channel.html?id=1" class="sidebar-item channel-item">
+                    <div class="channel-avatar small">
+                        <img src="https://images.unsplash.com/photo-1590086782957-93c06ef21604?w=32&h=32&fit=crop&crop=face" alt="Music">
+                    </div>
+                    <span class="item-text">Music Channel</span>
+                </a>
+                <a href="channel.html?id=2" class="sidebar-item channel-item">
+                    <div class="channel-avatar small">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face" alt="Tech">
+                    </div>
+                    <span class="item-text">Tech Reviews</span>
+                </a>
+                <a href="channel.html?id=3" class="sidebar-item channel-item">
+                    <div class="channel-avatar small">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=32&h=32&fit=crop&crop=face" alt="Cooking">
+                    </div>
+                    <span class="item-text">Cooking Show</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="search-main">
+        <div class="search-container">
+            <!-- Search Filters -->
+            <div class="search-filters">
+                <div class="filters-header">
+                    <h2>Filters</h2>
+                    <button class="clear-filters-btn" id="clearFilters">
+                        Clear all
+                    </button>
+                </div>
+                
+                <div class="filter-group">
+                    <h3>Type</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Videos
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Channels
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Playlists
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Upload Date</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="radio" name="uploadDate" checked>
+                            <span class="checkmark radio"></span>
+                            Any time
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="uploadDate">
+                            <span class="checkmark radio"></span>
+                            Last hour
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="uploadDate">
+                            <span class="checkmark radio"></span>
+                            Today
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="uploadDate">
+                            <span class="checkmark radio"></span>
+                            This week
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="uploadDate">
+                            <span class="checkmark radio"></span>
+                            This month
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="uploadDate">
+                            <span class="checkmark radio"></span>
+                            This year
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Duration</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="radio" name="duration" checked>
+                            <span class="checkmark radio"></span>
+                            Any duration
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="duration">
+                            <span class="checkmark radio"></span>
+                            Under 4 minutes
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="duration">
+                            <span class="checkmark radio"></span>
+                            4-20 minutes
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="duration">
+                            <span class="checkmark radio"></span>
+                            Over 20 minutes
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Features</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Live
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            4K
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            HD
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Subtitles/CC
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Creative Commons
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Sort by</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="radio" name="sort" checked>
+                            <span class="checkmark radio"></span>
+                            Relevance
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="sort">
+                            <span class="checkmark radio"></span>
+                            Upload date
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="sort">
+                            <span class="checkmark radio"></span>
+                            View count
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="sort">
+                            <span class="checkmark radio"></span>
+                            Rating
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Results -->
+            <div class="search-results">
+                <div class="results-header">
+                    <div class="results-info">
+                        <h1>Search results for "JavaScript tutorial"</h1>
+                        <p class="results-count">About 1,240,000 results (0.45 seconds)</p>
+                    </div>
+                    <div class="results-actions">
+                        <button class="filter-toggle-btn" id="filterToggle">
+                            <i class="fas fa-sliders-h"></i>
+                            Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search Suggestions -->
+                <div class="search-suggestions">
+                    <h3>Related searches</h3>
+                    <div class="suggestion-chips">
+                        <button class="suggestion-chip">JavaScript tutorial for beginners</button>
+                        <button class="suggestion-chip">JavaScript full course</button>
+                        <button class="suggestion-chip">JavaScript projects</button>
+                        <button class="suggestion-chip">JavaScript advanced tutorial</button>
+                        <button class="suggestion-chip">JavaScript DOM manipulation</button>
+                        <button class="suggestion-chip">JavaScript ES6</button>
+                        <button class="suggestion-chip">JavaScript framework</button>
+                        <button class="suggestion-chip">JavaScript crash course</button>
+                    </div>
+                </div>
+
+                <!-- Results Tabs -->
+                <div class="results-tabs">
+                    <button class="tab-btn active" data-tab="videos">
+                        <i class="fas fa-play-circle"></i>
+                        Videos
+                    </button>
+                    <button class="tab-btn" data-tab="channels">
+                        <i class="fas fa-user"></i>
+                        Channels
+                    </button>
+                    <button class="tab-btn" data-tab="playlists">
+                        <i class="fas fa-list"></i>
+                        Playlists
+                    </button>
+                </div>
+
+                <!-- Videos Results -->
+                <div class="results-content active" id="videosResults">
+                    <div class="video-results-grid">
+                        <!-- Video results will be loaded here -->
+                    </div>
+
+                    <div class="load-more-section">
+                        <button class="load-more-btn" id="loadMoreVideos">
+                            <i class="fas fa-redo"></i>
+                            Load More Videos
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Channels Results -->
+                <div class="results-content" id="channelsResults">
+                    <div class="channels-grid">
+                        <!-- Channel results will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Playlists Results -->
+                <div class="results-content" id="playlistsResults">
+                    <div class="playlists-grid">
+                        <!-- Playlist results will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- No Results State -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <div class="no-results-content">
+                        <i class="fas fa-search"></i>
+                        <h2>No results found</h2>
+                        <p>Try different keywords or remove search filters</p>
+                        <button class="btn-primary" onclick="document.getElementById('clearFilters').click()">
+                            Clear Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <a href="home.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="search.html" class="nav-item active">
+            <i class="fas fa-compass"></i>
+            <span>Explore</span>
+        </a>
+        <a href="upload.html" class="nav-item">
+            <i class="fas fa-plus-circle"></i>
+            <span>Create</span>
+        </a>
+        <a href="home.html?filter=subscriptions" class="nav-item">
+            <i class="fas fa-play-circle"></i>
+            <span>Subscriptions</span>
+        </a>
+        <a href="channel.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>You</span>
+        </a>
+    </nav>
+
+    <!-- Search History Modal -->
+    <div class="search-history-modal" id="searchHistoryModal">
+        <div class="history-content">
+            <div class="history-header">
+                <h3>Search History</h3>
+                <button class="clear-history-btn" id="clearHistory">
+                    Clear all
+                </button>
+            </div>
+            <div class="history-list" id="historyList">
+                <!-- Search history will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="search.js"></script>
+</body>
+</html>

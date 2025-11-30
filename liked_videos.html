@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liked Videos - MyStage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="library.css">
+</head>
+<body>
+    <!-- Header (index.html से कॉपी किया गया) -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <span class="logo-text">MyStage</span>
+            </a>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search videos, channels, and more..." class="search-input" id="searchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <button class="voice-search-btn" id="voiceSearch">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="header-btn" id="createBtn" onclick="window.location.href='upload.html'">
+                <i class="fas fa-video"></i>
+                <span class="btn-text">Create</span>
+            </button>
+            <button class="header-btn" id="notificationsBtn" onclick="window.location.href='notifications.html'">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <div class="user-menu" id="userMenu">
+                <div class="user-avatar" id="userAvatar">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face" alt="User">
+                </div>
+                <!-- Dropdown content here -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar (index.html से कॉपी किया गया) -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <!-- Navigation sections (Home, Trending, etc.) -->
+            <div class="sidebar-section">
+                <a href="home.html" class="sidebar-item">
+                    <i class="fas fa-home"></i>
+                    <span class="item-text">Home</span>
+                </a>
+                <a href="search.html?filter=trending" class="sidebar-item">
+                    <i class="fas fa-fire"></i>
+                    <span class="item-text">Trending</span>
+                </a>
+                <a href="search.html" class="sidebar-item">
+                    <i class="fas fa-compass"></i>
+                    <span class="item-text">Explore</span>
+                </a>
+                <a href="home.html?filter=subscriptions" class="sidebar-item">
+                    <i class="fas fa-play-circle"></i>
+                    <span class="item-text">Subscriptions</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <span>LIBRARY</span>
+                </div>
+                <a href="history.html" class="sidebar-item">
+                    <i class="fas fa-history"></i>
+                    <span class="item-text">History</span>
+                </a>
+                <a href="watch_later.html" class="sidebar-item">
+                    <i class="fas fa-clock"></i>
+                    <span class="item-text">Watch Later</span>
+                </a>
+                <a href="liked_videos.html" class="sidebar-item active">
+                    <i class="fas fa-thumbs-up"></i>
+                    <span class="item-text">Liked Videos</span>
+                </a>
+                <a href="downloads.html" class="sidebar-item">
+                    <i class="fas fa-download"></i>
+                    <span class="item-text">Downloads</span>
+                </a>
+            </div>
+            <!-- More sidebar content here... -->
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="library-container">
+            <h1>Liked Videos</h1>
+
+            <div class="library-content-grid">
+                
+                <!-- Liked Videos List -->
+                <div class="library-list-section">
+                    <div class="list-controls">
+                        <span id="resultsSummary">0 videos liked</span>
+                        <button class="btn-primary" id="playAllBtn" style="display: none;">
+                            <i class="fas fa-play"></i> Play All
+                        </button>
+                    </div>
+
+                    <div class="library-video-list" id="likedVideosList">
+                        <!-- Videos will be rendered here by JavaScript -->
+                    </div>
+                    
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState">
+                        <i class="fas fa-thumbs-up"></i>
+                        <h3>You haven't liked any videos yet.</h3>
+                        <p>Videos you like will show up here, making them easy to find again.</p>
+                        <button class="btn-primary" onclick="window.location.href='home.html'">
+                            <i class="fas fa-home"></i> Explore Content
+                        </button>
+                    </div>
+
+                    <!-- Loading Indicator -->
+                    <div class="loading-indicator" id="loadingIndicator" style="display: none;">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                        <p>Loading Liked Videos list...</p>
+                    </div>
+                </div>
+
+                <!-- Liked Videos Sidebar Actions -->
+                <div class="library-sidebar">
+                    <div class="sidebar-section">
+                        <h3>List Info</h3>
+                        <div class="sidebar-action-btn" style="cursor: default;">
+                            <i class="fas fa-lock"></i>
+                            <span id="privacyText">Privacy: Private</span>
+                        </div>
+                        <div class="sidebar-action-btn" style="cursor: default;">
+                            <i class="fas fa-sort"></i>
+                            <span id="sortOrderText">Default: Newest First</span>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h3>Actions</h3>
+                        <button class="sidebar-action-btn" id="togglePrivacyBtn">
+                            <i class="fas fa-globe"></i>
+                            Make Public
+                        </button>
+                        <button class="sidebar-action-btn" id="shufflePlayBtn">
+                            <i class="fas fa-random"></i>
+                            Shuffle Play
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Navigation and Modals (from index.html) -->
+    <div id="toastContainer" class="toast-container"></div>
+    <!-- Add mobile nav and modals if needed, or rely on index.js for global features -->
+
+    <script src="index.js"></script>
+    <script src="liked_videos.js"></script>
+</body>
+</html>

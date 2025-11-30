@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - MyStage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+    <!-- Header (Same as other pages) -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <span class="logo-text">MyStage</span>
+            </a>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search notifications..." class="search-input" id="searchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn" onclick="window.location.href='upload.html'">
+                <i class="fas fa-video"></i>
+                <span class="btn-text">Create</span>
+            </button>
+            <div class="user-menu">
+                <div class="user-avatar" id="userAvatar">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face" alt="User">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content" id="mainContent">
+        <div class="notifications-container">
+            <h1>Notifications</h1>
+
+            <!-- Notifications Management Bar -->
+            <div class="notification-actions-bar">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="unseen">Unread <span id="unseenCount" class="count-badge">3</span></button>
+                    <button class="filter-btn" data-filter="channel">Subscriptions</button>
+                    <button class="filter-btn" data-filter="activity">Activity</button>
+                </div>
+                <div class="controls">
+                    <button class="controls-btn" id="markAllReadBtn">
+                        <i class="fas fa-check-double"></i>
+                        Mark All Read
+                    </button>
+                    <button class="controls-btn" onclick="window.location.href='settings.html?tab=notifications'">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </button>
+                </div>
+            </div>
+
+            <!-- Notifications Feed -->
+            <div class="notifications-feed" id="notificationsFeed">
+                <!-- Notifications will be loaded here -->
+            </div>
+            
+            <!-- Loading Indicator -->
+            <div class="loading-indicator" id="loadingIndicator">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+                <p>Loading more notifications...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-bell-slash"></i>
+                <h3>You're All Caught Up!</h3>
+                <p>There are no new notifications for this filter.</p>
+            </div>
+            
+        </div>
+    </main>
+    
+    <!-- Mobile Bottom Navigation (Requires index.js) -->
+    <nav class="mobile-nav" id="mobileNav">
+        <!-- Content from index.html/home.html -->
+    </nav>
+    
+    <!-- Toast Notifications (Requires index.js) -->
+    <div id="toastContainer" class="toast-container"></div>
+    
+    <script src="index.js"></script>
+    <script src="notifications.js"></script>
+</body>
+</html>

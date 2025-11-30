@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Library - MyStage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="library.css">
+</head>
+<body>
+    <!-- Header (Common) -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <span class="logo-text">MyStage</span>
+            </a>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search your library..." class="search-input" id="librarySearchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn" onclick="window.location.href='upload.html'">
+                <i class="fas fa-video"></i>
+                <span class="btn-text">Create</span>
+            </button>
+            <div class="user-menu">
+                <div class="user-avatar" id="userAvatar">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face" alt="User">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar (Common) -->
+    <nav class="sidebar" id="sidebar">
+        <!-- Sidebar content (as in index.html) -->
+    </nav>
+
+    <main class="main-content" id="mainContent">
+        <div class="library-container">
+            <h1 id="libraryHeader">Your Library</h1>
+
+            <div class="library-content-grid">
+                
+                <!-- Left Sidebar (Actions & Options) -->
+                <aside class="library-sidebar" id="librarySidebar">
+                    
+                    <!-- History and Watch Later Filters -->
+                    <div class="sidebar-section" id="filterOptions">
+                        <!-- Filters will be loaded dynamically by JS based on the page type -->
+                    </div>
+
+                    <!-- General Actions -->
+                    <div class="sidebar-section">
+                        <button class="sidebar-action-btn" id="sortButton">
+                            <i class="fas fa-sort-amount-down"></i>
+                            Sort by (Date Added)
+                        </button>
+                        <button class="sidebar-action-btn btn-danger" id="clearButton">
+                            <i class="fas fa-trash-alt"></i>
+                            Clear All
+                        </button>
+                        <button class="sidebar-action-btn btn-primary" id="manageDownloads" style="display: none;">
+                            <i class="fas fa-tools"></i>
+                            Manage Downloads
+                        </button>
+                    </div>
+
+                </aside>
+
+                <!-- Right Content (Video List) -->
+                <section class="library-list-section">
+                    
+                    <div class="list-controls">
+                        <!-- Controls for search results or grouping will go here -->
+                        <p id="resultsSummary">Showing recent videos.</p>
+                    </div>
+
+                    <div class="library-video-list" id="libraryVideoList">
+                        <!-- Videos will be loaded here -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState">
+                        <!-- Dynamic empty state content -->
+                    </div>
+                </section>
+                
+            </div>
+            
+            <!-- Loading Indicator -->
+            <div class="loading-indicator" id="loadingIndicator">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+                <p>Loading your videos...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation (Common) -->
+    <nav class="mobile-nav" id="mobileNav">
+        <!-- Content from index.html/home.html -->
+    </nav>
+    
+    <!-- Toast Notifications (Common) -->
+    <div id="toastContainer" class="toast-container"></div>
+    
+    <script src="index.js"></script>
+    <script src="home.js"></script>
+    <script src="library.js"></script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - MyStage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <!-- Enhanced Header - Index.html से match करवाया -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <span class="logo-text">MyStage</span>
+            </a>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search videos, channels, and more..." class="search-input" id="searchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <button class="voice-search-btn" id="voiceSearch">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn" id="createBtn">
+                <i class="fas fa-video"></i>
+                <span class="btn-text">Create</span>
+            </button>
+            <button class="header-btn" id="notificationsBtn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <div class="user-menu" id="userMenu">
+                <div class="user-avatar" id="userAvatar">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face" alt="User">
+                </div>
+                <div class="user-dropdown">
+                    <div class="dropdown-item" onclick="window.location.href='channel.html'">
+                        <i class="fas fa-user-circle"></i>
+                        Your Channel
+                    </div>
+                    <div class="dropdown-item" onclick="showPremiumModal()">
+                        <i class="fas fa-crown"></i>
+                        MyStage Premium
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-item" onclick="window.location.href='settings.html'">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </div>
+                    <div class="dropdown-item" onclick="toggleDarkMode()">
+                        <i class="fas fa-moon"></i>
+                        <span id="themeText">Dark Mode</span>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-item" onclick="toggleLanguage()">
+                        <i class="fas fa-globe"></i>
+                        <span id="languageText">English</span>
+                    </div>
+                    <div class="dropdown-item" onclick="showHelp()">
+                        <i class="fas fa-question-circle"></i>
+                        Help & Support
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-item" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sign Out
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Enhanced Sidebar - Index.html से match करवाया -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-section">
+                <a href="home.html" class="sidebar-item active">
+                    <i class="fas fa-home"></i>
+                    <span class="item-text">Home</span>
+                </a>
+                <a href="trending.html" class="sidebar-item">
+                    <i class="fas fa-fire"></i>
+                    <span class="item-text">Trending</span>
+                </a>
+                <a href="explore.html" class="sidebar-item">
+                    <i class="fas fa-compass"></i>
+                    <span class="item-text">Explore</span>
+                </a>
+                <a href="subscriptions.html" class="sidebar-item">
+                    <i class="fas fa-play-circle"></i>
+                    <span class="item-text">Subscriptions</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <span>LIBRARY</span>
+                </div>
+                <a href="history.html" class="sidebar-item">
+                    <i class="fas fa-history"></i>
+                    <span class="item-text">History</span>
+                </a>
+                <a href="watch_later.html" class="sidebar-item">
+                    <i class="fas fa-clock"></i>
+                    <span class="item-text">Watch Later</span>
+                </a>
+                <a href="liked_videos.html" class="sidebar-item">
+                    <i class="fas fa-thumbs-up"></i>
+                    <span class="item-text">Liked Videos</span>
+                </a>
+                <a href="downloads.html" class="sidebar-item">
+                    <i class="fas fa-download"></i>
+                    <span class="item-text">Downloads</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <span>SUBSCRIPTIONS</span>
+                </div>
+                <a href="channel.html?id=1" class="sidebar-item channel-item">
+                    <div class="channel-avatar small">
+                        <img src="https://images.unsplash.com/photo-1590086782957-93c06ef21604?w=32&h=32&fit=crop&crop=face" alt="Music">
+                    </div>
+                    <span class="item-text">Music Channel</span>
+                </a>
+                <a href="channel.html?id=2" class="sidebar-item channel-item">
+                    <div class="channel-avatar small">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face" alt="Tech">
+                    </div>
+                    <span class="item-text">Tech Reviews</span>
+                </a>
+                <a href="channel.html?id=3" class="sidebar-item channel-item">
+                    <div class="channel-avatar small">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=32&h=32&fit=crop&crop=face" alt="Cooking">
+                    </div>
+                    <span class="item-text">Cooking Show</span>
+                </a>
+                <a href="channel.html?id=4" class="sidebar-item channel-item">
+                    <div class="channel-avatar small">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face" alt="Gaming">
+                    </div>
+                    <span class="item-text">Gaming World</span>
+                </a>
+                <a href="channel.html?id=5" class="sidebar-item channel-item">
+                    <div class="channel-avatar small">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=32&h=32&fit=crop&crop=face" alt="Comedy">
+                    </div>
+                    <span class="item-text">Comedy Central</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <span>MORE FROM MYSTAGE</span>
+                </div>
+                <a href="explore.html?category=movies" class="sidebar-item">
+                    <i class="fas fa-film"></i>
+                    <span class="item-text">Movies & Shows</span>
+                </a>
+                <a href="explore.html?category=gaming" class="sidebar-item">
+                    <i class="fas fa-gamepad"></i>
+                    <span class="item-text">Gaming</span>
+                </a>
+                <a href="explore.html?category=live" class="sidebar-item">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <span class="item-text">Live</span>
+                </a>
+                <a href="explore.html?category=learning" class="sidebar-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span class="item-text">Learning</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <span>SETTINGS</span>
+                </div>
+                <a href="settings.html" class="sidebar-item">
+                    <i class="fas fa-cog"></i>
+                    <span class="item-text">Settings</span>
+                </a>
+                <a href="settings.html?tab=privacy" class="sidebar-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span class="item-text">Privacy</span>
+                </a>
+                <a href="help.html" class="sidebar-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span class="item-text">Help</span>
+                </a>
+                <a href="feedback.html" class="sidebar-item">
+                    <i class="fas fa-comment-dots"></i>
+                    <span class="item-text">Send Feedback</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="home-container">
+            <!-- Categories Bar -->
+            <div class="categories-bar" id="categoriesBar">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="music">Music</button>
+                <button class="category-btn" data-category="gaming">Gaming</button>
+                <button class="category-btn" data-category="live">Live</button>
+                <button class="category-btn" data-category="comedy">Comedy</button>
+                <button class="category-btn" data-category="sports">Sports</button>
+                <button class="category-btn" data-category="learning">Learning</button>
+                <button class="category-btn" data-category="tech">Technology</button>
+                <button class="category-btn" data-category="news">News</button>
+                <button class="category-btn" data-category="cooking">Cooking</button>
+            </div>
+
+            <!-- Video Sections -->
+            <section class="video-section">
+                <div class="section-header">
+                    <h2 class="section-title">Recommended for you</h2>
+                    <div class="section-actions">
+                        <button class="refresh-btn" id="refreshRecommended">
+                            <i class="fas fa-sync-alt"></i>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="video-grid" id="recommendedVideos">
+                    <!-- Recommended videos will be loaded here -->
+                </div>
+            </section>
+
+            <section class="video-section">
+                <div class="section-header">
+                    <h2 class="section-title">Trending now</h2>
+                    <div class="trending-filters">
+                        <button class="filter-btn active" data-filter="today">Today</button>
+                        <button class="filter-btn" data-filter="week">This Week</button>
+                        <button class="filter-btn" data-filter="month">This Month</button>
+                    </div>
+                </div>
+                <div class="video-grid" id="trendingVideos">
+                    <!-- Trending videos will be loaded here -->
+                </div>
+            </section>
+
+            <section class="video-section">
+                <div class="section-header">
+                    <h2 class="section-title">From your subscriptions</h2>
+                    <div class="section-actions">
+                        <button class="view-all-btn" onclick="window.location.href='subscriptions.html'">
+                            View All
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="video-grid" id="subscriptionVideos">
+                    <!-- Subscription videos will be loaded here -->
+                </div>
+            </section>
+
+            <section class="video-section">
+                <div class="section-header">
+                    <h2 class="section-title">Recently uploaded</h2>
+                </div>
+                <div class="video-grid" id="recentVideos">
+                    <!-- Recent videos will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Loading More Indicator -->
+            <div class="loading-indicator" id="loadingIndicator">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+                <p>Loading more videos...</p>
+            </div>
+
+            <!-- End of Content Message -->
+            <div class="end-message" id="endMessage">
+                <i class="fas fa-check-circle"></i>
+                <h3>You're all caught up!</h3>
+                <p>You've seen all recommended videos. Check back later for more.</p>
+                <button class="btn-outline" onclick="window.location.href='explore.html'">
+                    <i class="fas fa-compass"></i>
+                    Explore More
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation - Index.html से match करवाया -->
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="home.html" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="explore.html" class="nav-item">
+            <i class="fas fa-compass"></i>
+            <span>Explore</span>
+        </a>
+        <a href="upload.html" class="nav-item">
+            <i class="fas fa-plus-circle"></i>
+            <span>Create</span>
+        </a>
+        <a href="subscriptions.html" class="nav-item">
+            <i class="fas fa-play-circle"></i>
+            <span>Subscriptions</span>
+        </a>
+        <a href="channel.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>You</span>
+        </a>
+    </nav>
+
+    <!-- Quick Actions Modal -->
+    <div class="quick-actions-modal" id="quickActionsModal">
+        <div class="quick-actions-content">
+            <button class="quick-action" onclick="window.location.href='upload.html'">
+                <i class="fas fa-upload"></i>
+                <span>Upload Video</span>
+            </button>
+            <button class="quick-action" onclick="window.location.href='go-live.html'">
+                <i class="fas fa-broadcast-tower"></i>
+                <span>Go Live</span>
+            </button>
+            <button class="quick-action" onclick="window.location.href='create-short.html'">
+                <i class="fas fa-film"></i>
+                <span>Create Short</span>
+            </button>
+            <button class="quick-action" onclick="window.location.href='create-post.html'">
+                <i class="fas fa-edit"></i>
+                <span>Create Post</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Premium Modal - Index.html से add किया -->
+    <div id="premiumModal" class="modal">
+        <div class="modal-content premium-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-crown"></i> MyStage Premium</h3>
+                <button class="modal-close" onclick="closePremiumModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="premium-features">
+                    <div class="premium-feature">
+                        <i class="fas fa-ad"></i>
+                        <span>Ad-free experience</span>
+                    </div>
+                    <div class="premium-feature">
+                        <i class="fas fa-download"></i>
+                        <span>Offline downloads</span>
+                    </div>
+                    <div class="premium-feature">
+                        <i class="fas fa-music"></i>
+                        <span>Background play</span>
+                    </div>
+                    <div class="premium-feature">
+                        <i class="fas fa-video"></i>
+                        <span>4K video quality</span>
+                    </div>
+                </div>
+                <div class="premium-pricing">
+                    <div class="price">$9.99<span>/month</span></div>
+                    <button class="btn-premium" onclick="subscribePremium()">
+                        Try Free for 30 Days
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications - Index.html से add किया -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="index.js"></script>
+    <script src="home.js"></script>
+</body>
+</html>

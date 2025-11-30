@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Video - MyStage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="upload.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <span class="logo-text">MyStage</span>
+            </a>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search videos, channels, and more..." class="search-input" id="searchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn" id="notificationsBtn" onclick="window.location.href='notifications.html'">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <div class="user-menu" id="userMenu">
+                <div class="user-avatar">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face" alt="User">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="upload-main">
+        <div class="upload-container">
+            <div class="upload-header">
+                <h1>Upload Video</h1>
+                <p>Share your content with the world</p>
+            </div>
+
+            <div class="upload-wizard">
+                <!-- Step 1: Upload File -->
+                <div class="upload-step active" id="step1">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <h2>Upload Video File</h2>
+                    </div>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Select files to upload</h3>
+                        <p>Drag and drop video files here</p>
+                        <p class="upload-subtext">Or</p>
+                        <button class="select-file-btn" id="selectFileBtn">
+                            Select Files
+                        </button>
+                        <input type="file" id="videoFile" accept="video/*" style="display: none;">
+                        
+                        <div class="upload-requirements">
+                            <h4>Requirements:</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> MP4, MOV, AVI, or WebM format</li>
+                                <li><i class="fas fa-check"></i> Up to 4GB file size</li>
+                                <li><i class="fas fa-check"></i> 15 minutes maximum length</li>
+                                <li><i class="fas fa-check"></i> 1920x1080 resolution recommended</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="upload-progress" id="uploadProgress" style="display: none;">
+                        <div class="progress-header">
+                            <h3>Uploading...</h3>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="upload-details">
+                            <div class="detail-item">
+                                <span>File:</span>
+                                <span id="fileName">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Size:</span>
+                                <span id="fileSize">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Time remaining:</span>
+                                <span id="timeRemaining">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-actions">
+                        <button class="btn-secondary" onclick="window.location.href='home.html'">
+                            Cancel
+                        </button>
+                        <button class="btn-primary" id="nextStep1" disabled>
+                            Next
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Video Details -->
+                <div class="upload-step" id="step2">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <h2>Video Details</h2>
+                    </div>
+
+                    <div class="details-form">
+                        <div class="form-section">
+                            <h3>Basic Information</h3>
+                            
+                            <div class="form-group">
+                                <label for="videoTitle">Title (required)</label>
+                                <input type="text" id="videoTitle" placeholder="Enter a title that describes your video" maxlength="100">
+                                <div class="char-count">
+                                    <span id="titleCount">0</span>/100
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="videoDescription">Description</label>
+                                <textarea id="videoDescription" placeholder="Tell viewers about your video" rows="4" maxlength="5000"></textarea>
+                                <div class="char-count">
+                                    <span id="descCount">0</span>/5000
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="videoThumbnail">Thumbnail</label>
+                                <div class="thumbnail-upload">
+                                    <div class="thumbnail-preview" id="thumbnailPreview">
+                                        <i class="fas fa-image"></i>
+                                        <span>No thumbnail selected</span>
+                                    </div>
+                                    <button class="select-thumbnail-btn" id="selectThumbnailBtn">
+                                        <i class="fas fa-upload"></i>
+                                        Upload Thumbnail
+                                    </button>
+                                    <input type="file" id="videoThumbnail" accept="image/*" style="display: none;">
+                                </div>
+                                <p class="help-text">Select or upload a picture that shows what's in your video. A good thumbnail stands out and draws viewers' attention.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Visibility</h3>
+                            <div class="visibility-options">
+                                <label class="visibility-option">
+                                    <input type="radio" name="visibility" value="public" checked>
+                                    <div class="option-content">
+                                        <i class="fas fa-globe"></i>
+                                        <div>
+                                            <strong>Public</strong>
+                                            <p>Anyone can watch your video</p>
+                                        </div>
+                                    </div>
+                                </label>
+                                
+                                <label class="visibility-option">
+                                    <input type="radio" name="visibility" value="unlisted">
+                                    <div class="option-content">
+                                        <i class="fas fa-link"></i>
+                                        <div>
+                                            <strong>Unlisted</strong>
+                                            <p>Anyone with the link can watch</p>
+                                        </div>
+                                    </div>
+                                </label>
+                                
+                                <label class="visibility-option">
+                                    <input type="radio" name="visibility" value="private">
+                                    <div class="option-content">
+                                        <i class="fas fa-lock"></i>
+                                        <div>
+                                            <strong>Private</strong>
+                                            <p>Only you can watch</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Advanced Settings</h3>
+                            
+                            <div class="form-group">
+                                <label for="videoTags">Tags</label>
+                                <input type="text" id="videoTags" placeholder="Add tags (separated by commas)">
+                                <p class="help-text">Tags can be useful if content in your video is commonly misspelled. Otherwise, tags play a minimal role in helping viewers find your videos.</p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="videoCategory">Category</label>
+                                <select id="videoCategory">
+                                    <option value="">Select a category</option>
+                                    <option value="1">Film & Animation</option>
+                                    <option value="2">Autos & Vehicles</option>
+                                    <option value="10">Music</option>
+                                    <option value="15">Pets & Animals</option>
+                                    <option value="17">Sports</option>
+                                    <option value="20">Gaming</option>
+                                    <option value="22">People & Blogs</option>
+                                    <option value="23">Comedy</option>
+                                    <option value="24">Entertainment</option>
+                                    <option value="25">News & Politics</option>
+                                    <option value="26">Howto & Style</option>
+                                    <option value="27">Education</option>
+                                    <option value="28">Science & Technology</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="allowComments">
+                                    <span class="checkmark"></span>
+                                    Allow comments
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="allowRatings">
+                                    <span class="checkmark"></span>
+                                    Allow viewers to like and dislike
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="ageRestricted">
+                                    <span class="checkmark"></span>
+                                    Age restriction (18+)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-actions">
+                        <button class="btn-secondary" id="backStep2">
+                            <i class="fas fa-arrow-left"></i>
+                            Back
+                        </button>
+                        <button class="btn-primary" id="nextStep2">
+                            Next
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Review & Publish -->
+                <div class="upload-step" id="step3">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <h2>Review & Publish</h2>
+                    </div>
+
+                    <div class="review-content">
+                        <div class="review-section">
+                            <h3>Video Preview</h3>
+                            <div class="video-preview">
+                                <div class="preview-thumbnail" id="previewThumbnail">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <div class="preview-details">
+                                    <h4 id="previewTitle">Video Title</h4>
+                                    <p id="previewDescription">Video description will appear here</p>
+                                    <div class="preview-meta">
+                                        <span id="previewVisibility">Public</span>
+                                        <span>•</span>
+                                        <span id="previewDuration">0:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="review-section">
+                            <h3>Publishing Options</h3>
+                            <div class="publishing-options">
+                                <label class="publish-option">
+                                    <input type="radio" name="publishOption" value="now" checked>
+                                    <div class="option-content">
+                                        <i class="fas fa-rocket"></i>
+                                        <div>
+                                            <strong>Publish now</strong>
+                                            <p>Video will be available immediately</p>
+                                        </div>
+                                    </div>
+                                </label>
+                                
+                                <label class="publish-option">
+                                    <input type="radio" name="publishOption" value="schedule">
+                                    <div class="option-content">
+                                        <i class="fas fa-clock"></i>
+                                        <div>
+                                            <strong>Schedule</strong>
+                                            <p>Set a date and time for publishing</p>
+                                        </div>
+                                    </div>
+                                </label>
+                                
+                                <label class="publish-option">
+                                    <input type="radio" name="publishOption" value="private">
+                                    <div class="option-content">
+                                        <i class="fas fa-save"></i>
+                                        <div>
+                                            <strong>Save as private</strong>
+                                            <p>Only you can see this video</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div class="schedule-options" id="scheduleOptions" style="display: none;">
+                                <div class="form-group">
+                                    <label for="scheduleDate">Publish Date</label>
+                                    <input type="date" id="scheduleDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="scheduleTime">Publish Time</label>
+                                    <input type="time" id="scheduleTime">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="review-section">
+                            <h3>Final Checks</h3>
+                            <div class="checklist">
+                                <label class="checklist-item">
+                                    <input type="checkbox" id="checkCopyright">
+                                    <span class="checkmark"></span>
+                                    I have the right to publish this content
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox" id="checkCommunity">
+                                    <span class="checkmark"></span>
+                                    This video follows community guidelines
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox" id="checkMonetization">
+                                    <span class="checkmark"></span>
+                                    I understand monetization policies
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-actions">
+                        <button class="btn-secondary" id="backStep3">
+                            <i class="fas fa-arrow-left"></i>
+                            Back
+                        </button>
+                        <button class="btn-primary" id="publishBtn" disabled>
+                            <i class="fas fa-upload"></i>
+                            Publish Video
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Success -->
+                <div class="upload-step" id="step4">
+                    <div class="success-content">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h2>Video Published Successfully!</h2>
+                        <p>Your video is now being processed and will be available to viewers shortly.</p>
+                        
+                        <div class="success-actions">
+                            <button class="btn-primary" onclick="window.location.href='watch.html?id=new'">
+                                <i class="fas fa-play"></i>
+                                Watch Video
+                            </button>
+                            <button class="btn-secondary" onclick="window.location.href='upload.html'">
+                                <i class="fas fa-plus"></i>
+                                Upload Another
+                            </button>
+                            <button class="btn-outline" onclick="window.location.href='channel.html'">
+                                <i class="fas fa-user"></i>
+                                View Channel
+                            </button>
+                        </div>
+
+                        <div class="success-stats">
+                            <div class="stat">
+                                <strong>Processing</strong>
+                                <span>Your video is being prepared for viewing</span>
+                            </div>
+                            <div class="stat">
+                                <strong>Quality</strong>
+                                <span>Multiple resolutions will be available soon</span>
+                            </div>
+                            <div class="stat">
+                                <strong>Analytics</strong>
+                                <span>View performance data in your dashboard</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <a href="home.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="search.html" class="nav-item">
+            <i class="fas fa-compass"></i>
+            <span>Explore</span>
+        </a>
+        <a href="upload.html" class="nav-item active">
+            <i class="fas fa-plus-circle"></i>
+            <span>Create</span>
+        </a>
+        <a href="home.html?filter=subscriptions" class="nav-item">
+            <i class="fas fa-play-circle"></i>
+            <span>Subscriptions</span>
+        </a>
+        <a href="channel.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>You</span>
+        </a>
+    </nav>
+
+    <script src="index.js"></script>
+    <script src="upload.js"></script>
+</body>
+</html>

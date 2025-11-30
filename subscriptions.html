@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscriptions - MyStage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="subscriptions.css">
+</head>
+<body>
+    <!-- Header (Same as other pages) -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <span class="logo-text">MyStage</span>
+            </a>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search within your subscriptions..." class="search-input" id="searchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn" onclick="window.location.href='upload.html'">
+                <i class="fas fa-video"></i>
+                <span class="btn-text">Create</span>
+            </button>
+            <div class="user-menu">
+                <div class="user-avatar" id="userAvatar">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face" alt="User">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar (for consistent layout, active state will be set in JS/CSS if this route is primary) -->
+    <nav class="sidebar" id="sidebar">
+        <!-- Sidebar content (as in index.html) -->
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="subscriptions-container">
+            <h1>Subscriptions Feed</h1>
+            
+            <!-- Channel List Bar (Horizontal Scroll) -->
+            <div class="subscriptions-bar" id="subscriptionsBar">
+                <!-- Channel avatars will be loaded here -->
+            </div>
+            
+            <!-- Content Filters -->
+            <div class="content-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="today">Today</button>
+                <button class="filter-btn" data-filter="live">Live</button>
+                <button class="filter-btn" data-filter="shorts">Shorts</button>
+                <button class="filter-btn" data-filter="unwatched">Unwatched</button>
+                <button class="manage-btn" onclick="window.location.href='settings.html?tab=subscriptions-management'">
+                    <i class="fas fa-list-ul"></i>
+                    Manage
+                </button>
+            </div>
+
+            <!-- Video Grid -->
+            <section class="video-section">
+                <div class="video-grid" id="subscriptionsVideoGrid">
+                    <!-- Subscribed channel videos will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Loading More Indicator -->
+            <div class="loading-indicator" id="loadingIndicator">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+                <p>Loading more subscription videos...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-rss"></i>
+                <h3>No Recent Uploads</h3>
+                <p>It looks like your subscribed channels haven't uploaded anything new recently. Check out the <a href="home.html?filter=trending">Trending</a> page!</p>
+                <button class="btn-primary" onclick="window.location.href='search.html'">
+                    <i class="fas fa-plus"></i>
+                    Find New Channels
+                </button>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation (Requires index.js) -->
+    <nav class="mobile-nav" id="mobileNav">
+        <!-- Content from index.html/home.html -->
+    </nav>
+    
+    <!-- Toast Notifications (Requires index.js) -->
+    <div id="toastContainer" class="toast-container"></div>
+    
+    <script src="index.js"></script>
+    <script src="subscriptions.js"></script>
+</body>
+</html>

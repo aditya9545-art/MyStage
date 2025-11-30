@@ -1,0 +1,405 @@
+/* Subscriptions Page Specific Styles */
+
+.subscriptions-container {
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.subscriptions-container h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+/* Subscriptions Bar (Horizontal Scroll Channel Avatars) */
+.subscriptions-bar {
+    display: flex;
+    gap: 20px;
+    padding: 10px 0;
+    margin-bottom: 30px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.subscriptions-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.channel-avatar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+    width: 70px;
+    transition: transform 0.2s ease;
+}
+
+.channel-avatar-item:hover {
+    transform: translateY(-4px);
+}
+
+.channel-avatar-sub {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid transparent;
+    transition: border-color 0.3s ease;
+    margin-bottom: 8px;
+}
+
+.channel-avatar-item.active .channel-avatar-sub {
+    border-color: var(--primary-pink);
+}
+
+.channel-avatar-sub img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.channel-name-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.2;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.channel-avatar-item.unwatched .channel-name-sub {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Content Filters */
+.content-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.content-filters .filter-btn {
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.content-filters .filter-btn:hover {
+    background: var(--hover-color);
+    border-color: var(--primary-pink);
+}
+
+.content-filters .filter-btn.active {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    color: white;
+}
+
+.manage-btn {
+    margin-left: auto;
+    background: var(--primary-dark);
+    border: 1px solid var(--border-color);
+    color: var(--primary-pink);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.manage-btn:hover {
+    background: var(--hover-color);
+}
+
+/* Video Grid uses styles from home.css */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.video-card {
+    background: transparent;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: pointer;
+    position: relative;
+}
+
+.video-card:hover {
+    transform: translateY(-4px);
+}
+
+.video-card:hover .video-thumbnail {
+    border-color: var(--primary-pink);
+}
+
+.video-thumbnail {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    background: var(--gradient-primary);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.video-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.video-card:hover .video-thumbnail img {
+    transform: scale(1.05);
+}
+
+.video-duration {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.video-views {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.live-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--primary-red);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.video-info {
+    padding: 12px 8px 8px;
+    display: flex;
+    gap: 12px;
+}
+
+.channel-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.video-card:hover .channel-avatar {
+    border-color: var(--primary-pink);
+}
+
+.channel-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.video-title {
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;  /* यह line add करें */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.channel-name {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.verified-badge {
+    color: var(--primary-pink);
+    font-size: 12px;
+}
+
+.video-meta {
+    color: var(--text-muted);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.video-actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: var(--transition);
+}
+
+.video-card:hover .video-actions {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.action-btn {
+    background: rgba(0, 0, 0, 0.8);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    backdrop-filter: blur(10px);
+}
+
+.action-btn:hover {
+    background: var(--primary-pink);
+    transform: scale(1.1);
+}
+
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    display: none;
+    background: var(--secondary-dark);
+    border-radius: 12px;
+    margin-top: 40px;
+    border: 1px solid var(--border-color);
+}
+
+.empty-state.active {
+    display: block;
+}
+
+.empty-state i {
+    font-size: 60px;
+    color: var(--primary-pink);
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    font-size: 24px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.empty-state a {
+    color: var(--primary-pink);
+    text-decoration: underline;
+}
+
+.empty-state .btn-primary {
+    padding: 12px 30px;
+    border-radius: 24px;
+    font-size: 16px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .subscriptions-bar {
+        padding: 10px 0;
+        gap: 15px;
+    }
+    
+    .channel-avatar-item {
+        width: 60px;
+    }
+    
+    .channel-avatar-sub {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .content-filters {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .content-filters .filter-btn, .manage-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .manage-btn {
+        margin-left: 0; /* Align manage button left on mobile */
+    }
+}

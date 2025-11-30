@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Video - MyStage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="watch.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <span class="logo-text">MyStage</span>
+            </a>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search videos, channels, and more..." class="search-input" id="searchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn" id="createBtn" onclick="window.location.href='upload.html'">
+                <i class="fas fa-video"></i>
+                <span class="btn-text">Create</span>
+            </button>
+            <button class="header-btn" id="notificationsBtn" onclick="window.location.href='notifications.html'">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <div class="user-menu" id="userMenu">
+                <div class="user-avatar">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face" alt="User">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="watch-main">
+        <div class="watch-container">
+            <!-- Video Player Section -->
+            <section class="video-player-section">
+                <div class="video-container">
+                    <div class="video-player" id="videoPlayer">
+                        <video controls id="mainVideo" poster="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=800&h=450&fit=crop">
+                            <source src="#" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="video-overlay">
+                            <button class="play-pause-btn" id="playPauseBtn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <div class="video-controls">
+                                <div class="progress-bar" id="progressBar">
+                                    <div class="progress-filled" id="progressFilled"></div>
+                                    <div class="progress-thumb" id="progressThumb"></div>
+                                </div>
+                                <div class="control-buttons">
+                                    <div class="left-controls">
+                                        <button class="control-btn" id="rewindBtn">
+                                            <i class="fas fa-backward"></i>
+                                        </button>
+                                        <button class="control-btn" id="playBtn">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                        <button class="control-btn" id="forwardBtn">
+                                            <i class="fas fa-forward"></i>
+                                        </button>
+                                        <div class="volume-control">
+                                            <button class="control-btn" id="volumeBtn">
+                                                <i class="fas fa-volume-up"></i>
+                                            </button>
+                                            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="100">
+                                        </div>
+                                        <div class="time-display">
+                                            <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+                                        </div>
+                                    </div>
+                                    <div class="right-controls">
+                                        <button class="control-btn" id="settingsBtn">
+                                            <i class="fas fa-cog"></i>
+                                        </button>
+                                        <button class="control-btn" id="miniplayerBtn">
+                                            <i class="fas fa-compress"></i>
+                                        </button>
+                                        <button class="control-btn" id="theaterBtn">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                        <button class="control-btn" id="fullscreenBtn">
+                                            <i class="fas fa-expand-arrows-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video Info -->
+                    <div class="video-info">
+                        <div class="video-meta">
+                            <h1 class="video-title" id="videoTitle">How to Build Modern Web Applications with JavaScript - Complete Tutorial 2024</h1>
+                            <div class="video-stats">
+                                <span class="views-count" id="viewsCount">125,843 views</span>
+                                <span class="upload-date" id="uploadDate">Premiered on Jan 15, 2024</span>
+                            </div>
+                        </div>
+                        
+                        <div class="video-actions">
+                            <div class="action-group">
+                                <button class="action-btn like-btn" id="likeBtn">
+                                    <i class="far fa-thumbs-up"></i>
+                                    <span class="action-count">12.5K</span>
+                                </button>
+                                <button class="action-btn dislike-btn" id="dislikeBtn">
+                                    <i class="far fa-thumbs-down"></i>
+                                    <span class="action-count">245</span>
+                                </button>
+                            </div>
+                            <div class="action-group">
+                                <button class="action-btn share-btn" id="shareBtn">
+                                    <i class="far fa-share-square"></i>
+                                    <span>Share</span>
+                                </button>
+                                <button class="action-btn save-btn" id="saveBtn">
+                                    <i class="far fa-bookmark"></i>
+                                    <span>Save</span>
+                                </button>
+                                <button class="action-btn clip-btn" id="clipBtn">
+                                    <i class="far fa-scissors"></i>
+                                    <span>Clip</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Channel Info -->
+                    <div class="channel-section">
+                        <div class="channel-info">
+                            <div class="channel-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Channel">
+                            </div>
+                            <div class="channel-details">
+                                <h3 class="channel-name">Web Dev Pro</h3>
+                                <p class="channel-subs">1.2M subscribers</p>
+                                <p class="channel-description">Welcome to Web Dev Pro! We create tutorials about web development, JavaScript frameworks, and modern web technologies. Subscribe for weekly content!</p>
+                            </div>
+                            <button class="subscribe-btn" id="subscribeBtn">
+                                <i class="fas fa-bell"></i>
+                                Subscribed
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Video Description -->
+                    <div class="description-section">
+                        <div class="description-content">
+                            <div class="description-stats">
+                                <span>125,843 views</span>
+                                <span>•</span>
+                                <span>Jan 15, 2024</span>
+                            </div>
+                            <p class="description-text" id="descriptionText">
+                                In this comprehensive tutorial, we'll build a modern web application from scratch using JavaScript, HTML, and CSS. Learn about ES6+ features, async/await, modules, and much more!
+                                
+                                🔔 Subscribe for more web development tutorials!
+                                
+                                📚 Chapters:
+                                0:00 Introduction
+                                2:15 Project Setup
+                                5:30 HTML Structure
+                                10:45 CSS Styling
+                                15:20 JavaScript Basics
+                                25:40 Advanced Features
+                                35:00 Deployment
+                                
+                                💻 Source Code: https://github.com/webdevpro/modern-js-app
+                                
+                                #JavaScript #WebDevelopment #CodingTutorial
+                            </p>
+                            <button class="show-more-btn" id="showMoreBtn">Show more</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Comments Section -->
+                    <div class="comments-section">
+                        <div class="comments-header">
+                            <h3 class="comments-title">
+                                <span id="commentsCount">1,248</span> Comments
+                            </h3>
+                            <div class="comments-sort">
+                                <button class="sort-btn">
+                                    <i class="fas fa-sort"></i>
+                                    Sort by
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="add-comment">
+                            <div class="user-avatar small">
+                                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face" alt="User">
+                            </div>
+                            <div class="comment-input-container">
+                                <input type="text" class="comment-input" placeholder="Add a public comment...">
+                                <div class="comment-actions">
+                                    <button class="cancel-btn">Cancel</button>
+                                    <button class="comment-btn">Comment</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="comments-list" id="commentsList">
+                            <!-- Comments will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Suggestions Sidebar -->
+            <aside class="suggestions-sidebar">
+                <div class="suggestions-header">
+                    <h3>Up next</h3>
+                    <div class="autoplay-toggle">
+                        <span>Autoplay</span>
+                        <label class="switch">
+                            <input type="checkbox" id="autoplayToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="suggestions-list" id="suggestionsList">
+                    <!-- Suggested videos will be loaded here -->
+                </div>
+                
+                <div class="sidebar-actions">
+                    <button class="sidebar-action-btn">
+                        <i class="fas fa-redo"></i>
+                        Refresh recommendations
+                    </button>
+                    <button class="sidebar-action-btn">
+                        <i class="fas fa-times"></i>
+                        Don't recommend channel
+                    </button>
+                    <button class="sidebar-action-btn">
+                        <i class="fas fa-flag"></i>
+                        Report
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <a href="home.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="search.html" class="nav-item">
+            <i class="fas fa-compass"></i>
+            <span>Explore</span>
+        </a>
+        <a href="upload.html" class="nav-item">
+            <i class="fas fa-plus-circle"></i>
+            <span>Create</span>
+        </a>
+        <a href="home.html?filter=subscriptions" class="nav-item">
+            <i class="fas fa-play-circle"></i>
+            <span>Subscriptions</span>
+        </a>
+        <a href="channel.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>You</span>
+        </a>
+    </nav>
+
+    <!-- Video Settings Modal -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="settings-content">
+            <div class="settings-header">
+                <h3>Playback Settings</h3>
+                <button class="close-btn" id="closeSettings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="settings-options">
+                <div class="setting-option">
+                    <label>Quality</label>
+                    <select class="quality-select">
+                        <option>1080p</option>
+                        <option>720p</option>
+                        <option>480p</option>
+                        <option>360p</option>
+                        <option>Auto</option>
+                    </select>
+                </div>
+                <div class="setting-option">
+                    <label>Playback Speed</label>
+                    <select class="speed-select">
+                        <option>0.25x</option>
+                        <option>0.5x</option>
+                        <option>0.75x</option>
+                        <option selected>Normal</option>
+                        <option>1.25x</option>
+                        <option>1.5x</option>
+                        <option>2x</option>
+                    </select>
+                </div>
+                <div class="setting-option">
+                    <label>Subtitles/CC</label>
+                    <select class="subtitle-select">
+                        <option>Off</option>
+                        <option>English</option>
+                        <option>Spanish</option>
+                        <option>French</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="watch.js"></script>
+</body>
+</html>

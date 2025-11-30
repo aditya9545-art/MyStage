@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - MyStage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <!-- Header (Same as index.html) -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <span class="logo-text">MyStage</span>
+            </a>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search settings..." class="search-input" id="searchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn" onclick="window.location.href='upload.html'">
+                <i class="fas fa-video"></i>
+                <span class="btn-text">Create</span>
+            </button>
+            <div class="user-menu">
+                <div class="user-avatar" id="userAvatar">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face" alt="User">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content" id="mainContent">
+        <div class="settings-container">
+            <h1>Settings</h1>
+            
+            <div class="settings-grid">
+                
+                <!-- Settings Navigation Sidebar -->
+                <nav class="settings-nav" id="settingsNav">
+                    <a href="#" class="nav-item active" data-tab="account">
+                        <i class="fas fa-user-circle"></i>
+                        Account
+                    </a>
+                    <a href="#" class="nav-item" data-tab="general">
+                        <i class="fas fa-cog"></i>
+                        General
+                    </a>
+                    <a href="#" class="nav-item" data-tab="playback">
+                        <i class="fas fa-video"></i>
+                        Playback & Performance
+                    </a>
+                    <a href="#" class="nav-item" data-tab="privacy">
+                        <i class="fas fa-shield-alt"></i>
+                        Privacy
+                    </a>
+                    <a href="#" class="nav-item" data-tab="notifications">
+                        <i class="fas fa-bell"></i>
+                        Notifications
+                    </a>
+                </nav>
+                
+                <!-- Settings Content -->
+                <div class="settings-content">
+                    
+                    <!-- 1. Account Tab -->
+                    <div class="settings-tab active" id="accountTab">
+                        <h2>Account Settings</h2>
+                        <div class="setting-group">
+                            <h3>Profile Management</h3>
+                            <div class="setting-item">
+                                <label for="displayNameInput">Display Name</label>
+                                <input type="text" id="displayNameInput" value="Demo User" placeholder="Your display name">
+                                <button class="btn-save" data-setting="displayName">Save</button>
+                            </div>
+                            <div class="setting-item">
+                                <label for="emailInput">Email Address</label>
+                                <input type="email" id="emailInput" value="demo@mystage.com" disabled>
+                                <p class="muted">Contact support to change email.</p>
+                            </div>
+                            <div class="setting-item">
+                                <label>Change Password</label>
+                                <button class="btn-action" onclick="window.location.href='login.html?reset=true'">
+                                    <i class="fas fa-key"></i>
+                                    Reset Password
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <h3>Channel Status</h3>
+                            <div class="setting-item info">
+                                <p>Your MyStage Channel: **Web Dev Pro**</p>
+                                <button class="btn-action" onclick="window.location.href='channel.html'">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    Go to Channel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2. General Tab -->
+                    <div class="settings-tab" id="generalTab">
+                        <h2>General Settings</h2>
+                        <div class="setting-group">
+                            <h3>App Appearance</h3>
+                            <div class="setting-item toggle">
+                                <label for="darkModeToggle">Dark Mode</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()">
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <h3>Region & Language</h3>
+                            <div class="setting-item">
+                                <label for="appLanguage">App Language</label>
+                                <select id="appLanguage">
+                                    <option value="en">English (US)</option>
+                                    <option value="hi">Hindi</option>
+                                    <option value="es">Spanish</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="contentLocation">Content Location</label>
+                                <select id="contentLocation">
+                                    <option value="global">Global</option>
+                                    <option value="in" selected>India</option>
+                                    <option value="us">United States</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 3. Playback Tab -->
+                    <div class="settings-tab" id="playbackTab">
+                        <h2>Playback & Performance</h2>
+                        <div class="setting-group">
+                            <h3>Video Quality</h3>
+                            <div class="setting-item">
+                                <label for="defaultQuality">Default Video Quality (Mobile)</label>
+                                <select id="defaultQuality">
+                                    <option value="auto">Auto (Recommended)</option>
+                                    <option value="high">Higher Picture Quality (Uses more data)</option>
+                                    <option value="data">Data Saver (Lower Picture Quality)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <h3>Data Usage</h3>
+                            <div class="setting-item toggle">
+                                <label for="hdOnWifiToggle">Play HD only on Wi-Fi</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="hdOnWifiToggle" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                            <div class="setting-item toggle">
+                                <label for="autoplayToggle">Autoplay next video</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="autoplayToggle" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 4. Privacy Tab -->
+                    <div class="settings-tab" id="privacyTab">
+                        <h2>Privacy</h2>
+                        <div class="setting-group">
+                            <h3>Activity History</h3>
+                            <div class="setting-item info">
+                                <p>Manage your watch and search history.</p>
+                                <button class="btn-action" id="pauseHistoryBtn">
+                                    <i class="fas fa-pause"></i>
+                                    Pause History
+                                </button>
+                                <button class="btn-action btn-danger" id="clearHistoryBtn">
+                                    <i class="fas fa-trash-alt"></i>
+                                    Clear All History
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <h3>Visibility</h3>
+                            <div class="setting-item toggle">
+                                <label for="privateSubsToggle">Keep my subscriptions private</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="privateSubsToggle" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Notifications Tab -->
+                    <div class="settings-tab" id="notificationsTab">
+                        <h2>Notifications</h2>
+                        <div class="setting-group">
+                            <h3>Channel Subscriptions</h3>
+                            <div class="setting-item toggle">
+                                <label for="newVideoNotiToggle">New video uploads from subscriptions</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="newVideoNotiToggle" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                            <div class="setting-item toggle">
+                                <label for="liveStreamNotiToggle">Live stream notifications</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="liveStreamNotiToggle" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <h3>Activity on Your Channel</h3>
+                            <div class="setting-item toggle">
+                                <label for="commentNotiToggle">Notifications for new comments</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="commentNotiToggle" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+        </div>
+    </main>
+    
+    <!-- Mobile Bottom Navigation (Requires index.js) -->
+    <nav class="mobile-nav" id="mobileNav">
+        <!-- Content from index.html/home.html -->
+    </nav>
+    
+    <!-- Toast Notifications (Requires index.js) -->
+    <div id="toastContainer" class="toast-container"></div>
+    
+    <script src="index.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>
